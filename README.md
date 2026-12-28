@@ -45,4 +45,4 @@ After changing the address, set `url` in `source/src/data/site.ts`. The WhatsApp
 
 ## Credits
 
-Food photos in `source/public/img/menu`, `pizza.webp`, `slice.webp`, `toppings.webp` and `og.jpg` are AI-generated illustrations. Fonts are Dela Gothic One and Schibsted Grotesk, both under the SIL Open Font License (see `source/public/fonts`).
+Food photos in `source/public/img/menu`, `pizza.webp`, `slice.webp`, `toppings.webp` and `og.jpg` are AI-generated illustrations. The cheese strands (`cheese.webp`, `cheese-roots.webp`) are drawn by `source/scripts/cheese.py`. Fonts are Dela Gothic One and Schibsted Grotesk, both under the SIL Open Font License (see `source/public/fonts`).

@@ -4,7 +4,7 @@ import { SITE } from "../data/site";
 import { money } from "../lib/cart";
 import { asset } from "../lib/asset";
 import { Band, Footer, Header, OrderBar } from "../components/site/chrome";
-import { CheesePull } from "../components/site/cheese-pull";
+import { HeroPizza, Toppings } from "../components/site/cheese-pull";
 
 export const Route = createFileRoute("/")({ component: Home });
 
@@ -36,7 +36,7 @@ function Home() {
   return (
     <>
       <Header />
-      <CheesePull />
+      <Toppings />
       <main>
         <section className="hero">
           <div className="hero-paper" aria-hidden="true">
@@ -58,19 +58,7 @@ function Home() {
               Find us
             </a>
           </div>
-          <div className="hero-plate">
-            <img
-              className="hero-pizza"
-              src={asset("img/pizza.webp")}
-              srcSet={`${asset("img/pizza-s.webp")} 880w, ${asset("img/pizza.webp")} 1200w`}
-              sizes="(max-width: 760px) 60vw, 54vw"
-              alt="Pepperoni pizza with one slice being pulled away by strands of cheese"
-              width={1200}
-              height={1200}
-              fetchPriority="high"
-            />
-            <img className="hero-slice" src={asset("img/slice.webp")} alt="" width={540} height={604} fetchPriority="high" />
-          </div>
+          <HeroPizza />
         </section>
 
         <div className="bands">
@@ -78,7 +66,7 @@ function Home() {
           <Band words={["Italian cuisine", "Since 1992"]} className="band-leaf" />
         </div>
 
-        <section className="wall" data-cheese>
+        <section className="wall">
           <div className="wrap wall-head">
             <h2>{pizzas} pizzas, four sizes each.</h2>
             <p>
@@ -107,7 +95,7 @@ function Home() {
           </ul>
         </section>
 
-        <section className="rooms" data-cheese>
+        <section className="rooms">
           <div className="wrap">
             <h2>The whole menu</h2>
             <div className="room-grid">
@@ -128,7 +116,7 @@ function Home() {
         </section>
 
         {own && (
-          <section className="own" data-cheese>
+          <section className="own">
             <div className="wrap own-in">
               <div className="own-pic">
                 <img
@@ -153,7 +141,7 @@ function Home() {
           </section>
         )}
 
-        <section className="how" data-cheese>
+        <section className="how">
           <div className="wrap how-in">
             <h2>Ordering takes a minute.</h2>
             <ol>
@@ -173,7 +161,7 @@ function Home() {
           </div>
         </section>
 
-        <section className="visit" id="visit" data-cheese>
+        <section className="visit" id="visit">
           <div className="wrap visit-in">
             <figure>
               <img
