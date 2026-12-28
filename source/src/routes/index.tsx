@@ -62,13 +62,14 @@ function Home() {
             <img
               className="hero-pizza"
               src={asset("img/pizza.webp")}
-              srcSet={`${asset("img/pizza-s.webp")} 760w, ${asset("img/pizza.webp")} 1200w`}
-              sizes="(max-width: 760px) 94vw, 54vw"
+              srcSet={`${asset("img/pizza-s.webp")} 880w, ${asset("img/pizza.webp")} 1200w`}
+              sizes="(max-width: 760px) 60vw, 54vw"
               alt="Pepperoni pizza with one slice being pulled away by strands of cheese"
               width={1200}
               height={1200}
               fetchPriority="high"
             />
+            <img className="hero-slice" src={asset("img/slice.webp")} alt="" width={540} height={604} fetchPriority="high" />
           </div>
         </section>
 

@@ -63,7 +63,17 @@ p { text-wrap: pretty; }
 .hero-plate { position: relative; width: var(--d); aspect-ratio: 1; margin-top: 1.5rem; }
 .hero-plate::before { content: ""; position: absolute; inset: 0; translate: 3.5% 5%; border-radius: 50%; background: radial-gradient(closest-side, rgb(42 11 15 / .5) 92%, transparent); }
 .hero-pizza { position: relative; width: 100%; transform: rotate(-.6rad); will-change: transform; }
-.cheese { position: fixed; inset: 0 auto auto 0; width: 100%; height: 100vh; height: 100lvh; z-index: 1; pointer-events: none; }
+.hero-slice { position: absolute; left: 50%; top: 50%; height: 50%; width: auto; max-width: none; transform-origin: 50% 0; transform: translate(-37.37%, 16.51%) rotate(-.6rad); }
+.hero-plate[data-live] .hero-slice { visibility: hidden; }
+
+/* The moving background: above the section colours, below the content. */
+.bits, .pull { position: fixed; inset: 0 auto auto 0; width: 100%; height: 100vh; height: 100lvh; z-index: 1; pointer-events: none; overflow: hidden; contain: strict; }
+.bits { --bit: 74px; }
+.bits i { position: absolute; left: 0; top: 0; aspect-ratio: 1; background-size: 400% 300%; visibility: hidden; will-change: transform; }
+.pull { visibility: hidden; will-change: transform; }
+.pull[data-live] { visibility: visible; }
+.pull canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.pull img { position: absolute; left: 0; top: 0; width: auto; max-width: none; transform-origin: 0 0; will-change: transform; }
 .hero-in, .hero-cta, .wall-head, .rail, .rooms > .wrap, .own > .wrap, .how > .wrap, .visit > .wrap, .foot-in { position: relative; z-index: 2; }
 .hero-in { padding: 6.6rem 1rem 0; text-align: center; }
 .hero h1 { font-size: clamp(2.7rem, 13.6vw, 4.75rem); line-height: .97; }
@@ -78,6 +88,8 @@ p { text-wrap: pretty; }
 @media (min-width: 761px) {
   .hero { --d: min(54vw, 84svh); padding-bottom: calc(60px + var(--d) * .2); }
   .hero-pizza { transform: rotate(-1.02rad); }
+  .hero-slice { transform: translate(-25.22%, 13.61%) rotate(-1.02rad); }
+  .bits { --bit: clamp(84px, 8.5vw, 130px); }
   .hero-plate { margin-top: 1.9rem; }
   .hero-in { padding-top: 8.25rem; }
   .hero h1 { font-size: clamp(3rem, 6.3vw, 7rem); }
