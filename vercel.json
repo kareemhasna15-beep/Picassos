@@ -1,6 +1,7 @@
 {
   "framework": null,
-  "buildCommand": "npm run build",
-  "outputDirectory": "dist/client",
+  "installCommand": "npm install --prefix source",
+  "buildCommand": "npm run build --prefix source",
+  "outputDirectory": "source/dist/client",
   "cleanUrls": true
 }
