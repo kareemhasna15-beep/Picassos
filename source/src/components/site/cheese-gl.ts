@@ -1,7 +1,8 @@
 /**
  * Draws the cheese strands with WebGL. Each strand is a flat ribbon of
  * triangles; the shader rounds it off with light and shade, smooths its edges
- * and hides whatever is underneath the pizza.
+ * and hides whatever is underneath the pizza. Browsers without WebGL get a
+ * simpler version drawn with ordinary canvas shapes.
  */
 
 /** Most points along one strand. */
@@ -56,7 +57,19 @@ void main() {
 
 type Pizza = { x: number; y: number; r: number; tilt: number; half: number; shadow: number };
 
-export function cheeseRenderer(canvas: HTMLCanvasElement) {
+type Renderer = {
+  resize(w: number, h: number, dpr: number): void;
+  begin(): void;
+  /** Adds one strand: n points with the strand's width at each. */
+  strand(xs: Float32Array, ys: Float32Array, widths: Float32Array, n: number): void;
+  end(pizza: Pizza): void;
+};
+
+export function cheeseRenderer(canvas: HTMLCanvasElement): Renderer | null {
+  return webgl(canvas) ?? plain(canvas);
+}
+
+function webgl(canvas: HTMLCanvasElement): Renderer | null {
   const gl = canvas.getContext("webgl", { alpha: true, antialias: false, depth: false, stencil: false });
   if (!gl || gl.isContextLost()) return null;
 
@@ -102,7 +115,7 @@ export function cheeseRenderer(canvas: HTMLCanvasElement) {
   };
 
   return {
-    resize(w: number, h: number, dpr: number) {
+    resize(w, h, dpr) {
       const cw = Math.round(w * dpr);
       const ch = Math.round(h * dpr);
       if (canvas.width !== cw) canvas.width = cw;
@@ -114,8 +127,7 @@ export function cheeseRenderer(canvas: HTMLCanvasElement) {
     begin() {
       used = 0;
     },
-    /** Adds one strand: n points with the strand's width at each. */
-    strand(xs: Float32Array, ys: Float32Array, widths: Float32Array, n: number) {
+    strand(xs, ys, widths, n) {
       if (n < 2 || used + (n * 2 + 2) * FLOATS > verts.length) return;
       const joined = used > 0;
       if (joined) {
@@ -137,7 +149,7 @@ export function cheeseRenderer(canvas: HTMLCanvasElement) {
         put(xs[i] + nx, ys[i] - ny, 1, half);
       }
     },
-    end(pizza: Pizza) {
+    end(pizza) {
       gl.clear(gl.COLOR_BUFFER_BIT);
       gl.bufferSubData(gl.ARRAY_BUFFER, 0, verts.subarray(0, used));
       gl.uniform3f(disc, pizza.x, pizza.y, pizza.r);
@@ -148,6 +160,77 @@ export function cheeseRenderer(canvas: HTMLCanvasElement) {
       gl.uniform2f(shift, 0, 0);
       gl.uniform1f(isShadow, 0);
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, used / FLOATS);
+    },
+  };
+}
+
+function plain(canvas: HTMLCanvasElement): Renderer | null {
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return null;
+  let w = 0;
+  let h = 0;
+  let dpr = 1;
+  // Every strand as an outline: x, y, and the way out to its edge at each point.
+  let strands: { x: number; y: number; nx: number; ny: number }[][] = [];
+
+  const fill = (color: string, scale: number, dx: number, dy: number) => {
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    for (const pts of strands) {
+      const n = pts.length;
+      ctx.moveTo(pts[0].x + dx - pts[0].nx * scale, pts[0].y + dy + pts[0].ny * scale);
+      for (let i = 1; i < n; i++) ctx.lineTo(pts[i].x + dx - pts[i].nx * scale, pts[i].y + dy + pts[i].ny * scale);
+      for (let i = n - 1; i >= 0; i--) ctx.lineTo(pts[i].x + dx + pts[i].nx * scale, pts[i].y + dy - pts[i].ny * scale);
+      ctx.closePath();
+    }
+    ctx.fill();
+  };
+
+  return {
+    resize(width, height, ratio) {
+      w = width;
+      h = height;
+      dpr = Math.min(ratio, 1.5);
+      const cw = Math.round(w * dpr);
+      const ch = Math.round(h * dpr);
+      if (canvas.width !== cw) canvas.width = cw;
+      if (canvas.height !== ch) canvas.height = ch;
+    },
+    begin() {
+      strands = [];
+    },
+    strand(xs, ys, widths, n) {
+      if (n < 2) return;
+      const pts = [];
+      for (let i = 0; i < n; i++) {
+        const p = Math.max(0, i - 1);
+        const q = Math.min(n - 1, i + 1);
+        const dx = xs[q] - xs[p];
+        const dy = ys[q] - ys[p];
+        const half = (widths[i] * 0.58) / (Math.hypot(dx, dy) || 1);
+        pts.push({ x: xs[i], y: ys[i], nx: dy * half, ny: dx * half });
+      }
+      strands.push(pts);
+    },
+    end(pizza) {
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, w, h);
+      ctx.save();
+      if (pizza.y + pizza.r > 0) {
+        // Hide what is underneath the pizza.
+        const down = Math.PI / 2 - pizza.tilt;
+        ctx.beginPath();
+        ctx.rect(-w, -h, w * 3, h * 3);
+        ctx.moveTo(pizza.x, pizza.y);
+        ctx.arc(pizza.x, pizza.y, pizza.r, down + pizza.half, down - pizza.half + Math.PI * 2);
+        ctx.closePath();
+        ctx.clip("evenodd");
+      }
+      fill("rgba(42,11,15,.13)", 1, pizza.shadow * 0.6, pizza.shadow);
+      fill("#dd9527", 1, 0, 0);
+      fill("#fbcf62", 0.78, -0.3, 0);
+      fill("#fff1bd", 0.26, -0.9, 0);
+      ctx.restore();
     },
   };
 }

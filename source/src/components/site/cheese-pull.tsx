@@ -83,7 +83,7 @@ export function CheesePull() {
     if (!toppingsRef.current || !stage || !canvas || !slice || !shadow || !pizza || !plate || !hero) return;
     const bits = [...toppingsRef.current.children] as HTMLElement[];
 
-    // Without WebGL the slice simply stays beside the pizza, as it is in the HTML.
+    // If nothing can be drawn, the slice stays beside the pizza, as it is in the HTML.
     let cheese = cheeseRenderer(canvas);
     const calmQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
 
