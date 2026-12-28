@@ -141,8 +141,8 @@ export function CheesePull() {
       maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
       // On phones the text leaves a lane on the right; on wide screens the margin is the lane.
       // The slice may run off the screen edge a little, but never over the text.
-      held = W < 761 ? 0.72 : W < 1400 ? 0.46 : 0.54;
-      const lane = W < 900 ? W - 36 : Math.max(W - gutter * 0.46, W - gutter + R * held * 0.45 + 8);
+      held = W < 761 ? 0.66 : W < 1400 ? 0.46 : 0.54;
+      const lane = W < 900 ? Math.max(W - 36, W - 88 + R * held * 0.45 + 4) : Math.max(W - gutter * 0.46, W - gutter + R * held * 0.45 + 8);
       stops = [{ x: C.x, y: C.y + R }];
       document.querySelectorAll<HTMLElement>("[data-cheese]").forEach((el, i) => {
         const r = el.getBoundingClientRect();
