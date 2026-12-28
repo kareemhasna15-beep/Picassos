@@ -4,6 +4,7 @@ import { SITE } from "../data/site";
 import { money } from "../lib/cart";
 import { asset } from "../lib/asset";
 import { Band, Footer, Header, OrderBar } from "../components/site/chrome";
+import { CheesePull } from "../components/site/cheese-pull";
 
 export const Route = createFileRoute("/")({ component: Home });
 
@@ -35,12 +36,14 @@ function Home() {
   return (
     <>
       <Header />
+      <CheesePull />
       <main>
         <section className="hero">
-          <picture>
-            <source media="(max-width: 760px)" srcSet={asset("img/hero-m.webp")} />
-            <img src={asset("img/hero.webp")} alt="Pepperoni pizza with one slice being pulled away" fetchPriority="high" />
-          </picture>
+          <div className="hero-paper" aria-hidden="true">
+            <i />
+            <i />
+            <i />
+          </div>
           <div className="hero-in">
             <h1>
               Pizza worth <span>framing.</span>
@@ -55,6 +58,18 @@ function Home() {
               Find us
             </a>
           </div>
+          <div className="hero-plate">
+            <img
+              className="hero-pizza"
+              src={asset("img/pizza.webp")}
+              srcSet={`${asset("img/pizza-s.webp")} 760w, ${asset("img/pizza.webp")} 1200w`}
+              sizes="(max-width: 760px) 94vw, 54vw"
+              alt="Pepperoni pizza with one slice being pulled away by strands of cheese"
+              width={1200}
+              height={1200}
+              fetchPriority="high"
+            />
+          </div>
         </section>
 
         <div className="bands">
@@ -62,7 +77,7 @@ function Home() {
           <Band words={["Italian cuisine", "Since 1992"]} className="band-leaf" />
         </div>
 
-        <section className="wall">
+        <section className="wall" data-cheese>
           <div className="wrap wall-head">
             <h2>{pizzas} pizzas, four sizes each.</h2>
             <p>
@@ -91,7 +106,7 @@ function Home() {
           </ul>
         </section>
 
-        <section className="rooms">
+        <section className="rooms" data-cheese>
           <div className="wrap">
             <h2>The whole menu</h2>
             <div className="room-grid">
@@ -112,7 +127,7 @@ function Home() {
         </section>
 
         {own && (
-          <section className="own">
+          <section className="own" data-cheese>
             <div className="wrap own-in">
               <div className="own-pic">
                 <img
@@ -137,7 +152,7 @@ function Home() {
           </section>
         )}
 
-        <section className="how">
+        <section className="how" data-cheese>
           <div className="wrap how-in">
             <h2>Ordering takes a minute.</h2>
             <ol>
@@ -157,7 +172,7 @@ function Home() {
           </div>
         </section>
 
-        <section className="visit" id="visit">
+        <section className="visit" id="visit" data-cheese>
           <div className="wrap visit-in">
             <figure>
               <img
@@ -192,6 +207,9 @@ function Home() {
             </div>
           </div>
         </section>
+        <div className="landing" aria-hidden="true">
+          <div className="landing-plate" data-cheese-end />
+        </div>
       </main>
       <Footer />
       <OrderBar prompt />
